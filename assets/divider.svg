@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 70" width="1000" height="70" role="img" aria-label="divider">
+  <defs>
+    <linearGradient id="dlineL" gradientUnits="userSpaceOnUse" x1="40" y1="35" x2="440" y2="35">
+      <stop offset="0" stop-color="#ffd0e4" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ff8fbf" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="dlineR" gradientUnits="userSpaceOnUse" x1="560" y1="35" x2="960" y2="35">
+      <stop offset="0" stop-color="#ff8fbf" stop-opacity="1"/>
+      <stop offset="1" stop-color="#ffd0e4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="drib" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffc2dd"/>
+      <stop offset="1" stop-color="#ff8fbf"/>
+    </linearGradient>
+    <filter id="dshadow" x="-60%" y="-90%" width="220%" height="320%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#ff8fbf" flood-opacity="0.45"/>
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#ff8fbf" flood-opacity="0.35"/>
+    </filter>
+    <g id="dbow">
+      <path d="M -2 -2 C -20 -14 -36 -5 -30 7 C -26 18 -7 14 -2 2 Z" fill="url(#drib)" stroke="#ff7fb4" stroke-width="1"/>
+      <path d="M 2 -2 C 20 -14 36 -5 30 7 C 26 18 7 14 2 2 Z" fill="url(#drib)" stroke="#ff7fb4" stroke-width="1"/>
+      <circle cx="0" cy="2" r="4.8" fill="#ff74ad" stroke="#ff9ec7" stroke-width="1"/>
+    </g>
+  </defs>
+  <line x1="40" y1="35" x2="440" y2="35" stroke="url(#dlineL)" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="560" y1="35" x2="960" y2="35" stroke="url(#dlineR)" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="468" cy="35" r="2.8" fill="#ff9ec7"/>
+  <circle cx="532" cy="35" r="2.8" fill="#ff9ec7"/>
+  <use xlink:href="#dbow" href="#dbow" transform="translate(500,33)" filter="url(#dshadow)"/>
+</svg>

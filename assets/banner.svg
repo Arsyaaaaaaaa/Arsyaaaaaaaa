@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 250" width="1000" height="250" role="img" aria-label="Arsya Fitria Yahdini">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffafd"/>
+      <stop offset="0.55" stop-color="#ffeaf4"/>
+      <stop offset="1" stop-color="#ffdcec"/>
+    </linearGradient>
+    <linearGradient id="ribbonGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffc2dd"/>
+      <stop offset="1" stop-color="#ff8fbf"/>
+    </linearGradient>
+    <linearGradient id="nameGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e0479a"/>
+      <stop offset="0.5" stop-color="#d6337f"/>
+      <stop offset="1" stop-color="#e0479a"/>
+    </linearGradient>
+    <filter id="softShadow" x="-25%" y="-40%" width="150%" height="200%">
+      <feDropShadow dx="0" dy="11" stdDeviation="13" flood-color="#ff8fbf" flood-opacity="0.35"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#ff8fbf" flood-opacity="0.28"/>
+    </filter>
+    <g id="bow">
+      <path d="M -2 -2 C -22 -16 -40 -6 -34 8 C -29 20 -8 16 -2 2 Z" fill="url(#ribbonGrad)" stroke="#ff7fb4" stroke-width="1.2"/>
+      <path d="M 2 -2 C 22 -16 40 -6 34 8 C 29 20 8 16 2 2 Z" fill="url(#ribbonGrad)" stroke="#ff7fb4" stroke-width="1.2"/>
+      <path d="M -3 6 C -14 16 -19 27 -13 35 C -7 30 -1 21 0 12 Z" fill="url(#ribbonGrad)" stroke="#ff7fb4" stroke-width="1.2"/>
+      <path d="M 3 6 C 14 16 19 27 13 35 C 7 30 1 21 0 12 Z" fill="url(#ribbonGrad)" stroke="#ff7fb4" stroke-width="1.2"/>
+      <circle cx="0" cy="3" r="5.5" fill="#ff74ad" stroke="#ff9ec7" stroke-width="1"/>
+    </g>
+  </defs>
+
+  <rect x="24" y="26" width="952" height="198" rx="30" fill="#ffffff" filter="url(#softShadow)"/>
+  <rect x="34" y="36" width="932" height="178" rx="22" fill="url(#bgGrad)"/>
+  <rect x="34" y="36" width="932" height="178" rx="22" fill="none" stroke="#ffd3e6" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/>
+
+  <use xlink:href="#bow" href="#bow" transform="translate(76,64) scale(1.05)"/>
+  <use xlink:href="#bow" href="#bow" transform="translate(924,64) scale(1.05)"/>
+
+  <text x="500" y="96" text-anchor="middle" font-family="'Segoe Script','Brush Script MT','Bradley Hand',cursive" font-size="25" fill="#e79dc0" letter-spacing="5">&#9825; welcome to my world &#9825;</text>
+
+  <text x="500" y="153" text-anchor="middle" font-family="'Segoe Script','Brush Script MT','Bradley Hand',cursive" font-size="60" font-weight="700" fill="url(#nameGrad)">Arsya Fitria Yahdini</text>
+
+  <text x="500" y="194" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#b5698f" letter-spacing="5">MAHASISWA &#12539; JAVA &amp; WEB DEVELOPMENT</text>
+</svg>
