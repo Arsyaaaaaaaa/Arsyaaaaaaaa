@@ -51,7 +51,10 @@ Penyuka warna <b>pink</b>, pita 🎀, dan kelinci putih 🐰
 
 <br/>
 
-<img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=Arsyaaaaaaaa&bg_color=fff5fa&color=ff4d97&line=ffb3d1&point=ff74ad&area=true&hide_border=true" alt="Activity graph" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arsyaaaaaaaa/Arsyaaaaaaaa/output/activity-dark.svg" />
+  <img width="100%" src="https://raw.githubusercontent.com/Arsyaaaaaaaa/Arsyaaaaaaaa/output/activity.svg" alt="Grafik aktivitas kontribusi mingguan" />
+</picture>
 
 </div>
 

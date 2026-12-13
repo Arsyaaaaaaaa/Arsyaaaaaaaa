@@ -127,6 +127,8 @@ function sampleCalendar() {
   // deterministic pseudo-random preview data
   let seed = 2417052007 % 2147483647;
   const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+  const start = new Date();
+  start.setDate(start.getDate() - (WEEKS - 1) * 7 - start.getDay());
   const weeks = [];
   for (let w = 0; w < WEEKS; w++) {
     const days = [];
@@ -134,7 +136,9 @@ function sampleCalendar() {
       const r = rnd();
       let count = 0;
       if (r > 0.45) count = r < 0.65 ? 1 : r < 0.8 ? 2 : r < 0.93 ? 5 : 11;
-      days.push({ date: "", contributionCount: count });
+      const dt = new Date(start);
+      dt.setDate(start.getDate() + w * 7 + d);
+      days.push({ date: dt.toISOString().slice(0, 10), contributionCount: count });
     }
     weeks.push({ contributionDays: days });
   }
@@ -286,8 +290,8 @@ function render(weeks, themeName) {
   </g>
   <rect x="${M + 9}" y="${M + 9}" width="${SVG_W - M * 2 - 18}" height="${SVG_H - M * 2 - 18}" rx="19" fill="none" stroke="${t.lace}" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/>
 
-  <use xlink:href="#bow" href="#bow" transform="translate(${SVG_W / 2 - 128},${titleY - 6}) scale(0.55)"/>
-  <use xlink:href="#bow" href="#bow" transform="translate(${SVG_W / 2 + 128},${titleY - 6}) scale(0.55)"/>
+  <use xlink:href="#bow" href="#bow" transform="translate(${M + 62},${titleY - 6}) scale(0.55)"/>
+  <use xlink:href="#bow" href="#bow" transform="translate(${SVG_W - M - 62},${titleY - 6}) scale(0.55)"/>
   <text x="${SVG_W / 2}" y="${titleY + 2}" text-anchor="middle" font-family="${SCRIPT}" font-size="27" fill="${t.title}">my contribution garden</text>
 
   <g>${cells}</g>
@@ -309,12 +313,137 @@ function render(weeks, themeName) {
 `;
 }
 
+// ---- activity chart -------------------------------------------------------
+const A_PAD_TOP = 84;
+const A_PLOT_H = 130;
+const A_PAD_BOTTOM = 54;
+const A_SVG_H = A_PLOT_H + A_PAD_TOP + A_PAD_BOTTOM + M * 2;
+const A_Y0 = M + A_PAD_TOP;
+const A_BASE = A_Y0 + A_PLOT_H;
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+function weeklyTotals(weeks) {
+  return weeks.map((w) =>
+    (w.contributionDays || []).reduce((s, d) => s + (d.contributionCount || 0), 0)
+  );
+}
+
+function smoothLine(pts) {
+  if (!pts.length) return "";
+  let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [px, py] = pts[i - 1];
+    const [x, y] = pts[i];
+    const mx = (px + x) / 2;
+    d += ` C ${mx.toFixed(1)} ${py.toFixed(1)} ${mx.toFixed(1)} ${y.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`;
+  }
+  return d;
+}
+
+function renderActivity(weeks, themeName) {
+  const t = THEMES[themeName];
+  const dark = themeName === "dark";
+  const totals = weeklyTotals(weeks);
+  const n = totals.length || 1;
+  const ymax = Math.max(1, ...totals);
+  const grid = dark ? "#3a2734" : "#ffe3ef";
+  const line = dark ? "#ff8fc6" : "#ff4d97";
+  const cap = t.footer;
+
+  const pts = totals.map((v, i) => {
+    const x = X0 + (n <= 1 ? 0 : (i / (n - 1)) * GRID_W);
+    const y = A_BASE - (v / (ymax * 1.15)) * A_PLOT_H;
+    return [x, y];
+  });
+
+  let gridlines = "";
+  [0.25, 0.5, 0.75, 1].forEach((f) => {
+    const y = A_BASE - f * A_PLOT_H;
+    gridlines += `<line x1="${X0}" y1="${y.toFixed(1)}" x2="${(X0 + GRID_W).toFixed(1)}" y2="${y.toFixed(1)}" stroke="${grid}" stroke-width="1" stroke-dasharray="3 6"/>`;
+  });
+
+  const linePath = smoothLine(pts);
+  const first = pts[0];
+  const last = pts[pts.length - 1];
+  const areaPath = `${linePath} L ${last[0].toFixed(1)} ${A_BASE} L ${first[0].toFixed(1)} ${A_BASE} Z`;
+
+  let dots = "";
+  pts.forEach(([x, y]) => {
+    dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2" fill="${line}"/>`;
+  });
+
+  let monthLabels = "";
+  let lastMonth = -1;
+  weeks.forEach((w, i) => {
+    const d = (w.contributionDays || []).find((x) => x && x.date);
+    if (!d) return;
+    const m = Number(d.date.slice(5, 7)) - 1;
+    if (m !== lastMonth && m >= 0 && m < 12) {
+      lastMonth = m;
+      const x = pts[i] ? pts[i][0] : X0;
+      monthLabels += `<text x="${x.toFixed(1)}" y="${(A_BASE + 17).toFixed(1)}" text-anchor="middle" font-family="${SANS}" font-size="10" fill="${cap}">${MONTHS[m]}</text>`;
+    }
+  });
+
+  const total = totals.reduce((a, b) => a + b, 0);
+  const titleY = M + 46;
+  const sum = total;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${SVG_W} ${A_SVG_H}" width="${SVG_W}" height="${A_SVG_H}" role="img" aria-label="My contribution activity">
+  <defs>
+    <linearGradient id="inner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${t.innerFrom}"/>
+      <stop offset="1" stop-color="${t.innerTo}"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${line}" stop-opacity="${dark ? 0.5 : 0.4}"/>
+      <stop offset="1" stop-color="${line}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ribbonGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${t.ribbon[0]}"/>
+      <stop offset="1" stop-color="${t.ribbon[1]}"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-30%" y="-40%" width="160%" height="200%">
+      <feDropShadow dx="0" dy="11" stdDeviation="13" flood-color="${t.shadowColor}" flood-opacity="${t.shadowOp1}"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="${t.shadowColor}" flood-opacity="${t.shadowOp2}"/>
+    </filter>
+    <clipPath id="cardClip"><rect x="${M}" y="${M}" width="${SVG_W - M * 2}" height="${A_SVG_H - M * 2}" rx="26"/></clipPath>
+    <g id="bow">
+      <path d="M -2 -2 C -22 -16 -40 -6 -34 8 C -29 20 -8 16 -2 2 Z" fill="url(#ribbonGrad)" stroke="${t.cardStroke}" stroke-width="1.2"/>
+      <path d="M 2 -2 C 22 -16 40 -6 34 8 C 29 20 8 16 2 2 Z" fill="url(#ribbonGrad)" stroke="${t.cardStroke}" stroke-width="1.2"/>
+      <circle cx="0" cy="3" r="5.5" fill="${t.heart}"/>
+    </g>
+  </defs>
+
+  <rect x="${M}" y="${M}" width="${SVG_W - M * 2}" height="${A_SVG_H - M * 2}" rx="26" fill="${t.card}" stroke="${t.cardStroke}" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <g clip-path="url(#cardClip)">
+    <rect x="${M}" y="${M}" width="${SVG_W - M * 2}" height="${A_SVG_H - M * 2}" fill="url(#inner)"/>
+  </g>
+  <rect x="${M + 9}" y="${M + 9}" width="${SVG_W - M * 2 - 18}" height="${A_SVG_H - M * 2 - 18}" rx="19" fill="none" stroke="${t.lace}" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/>
+
+  <use xlink:href="#bow" href="#bow" transform="translate(${M + 62},${titleY - 6}) scale(0.55)"/>
+  <use xlink:href="#bow" href="#bow" transform="translate(${SVG_W - M - 62},${titleY - 6}) scale(0.55)"/>
+  <text x="${SVG_W / 2}" y="${titleY + 2}" text-anchor="middle" font-family="${SCRIPT}" font-size="27" fill="${t.title}">my contribution activity</text>
+
+  ${gridlines}
+  <path d="${areaPath}" fill="url(#area)"/>
+  <path d="${linePath}" fill="none" stroke="${line}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  ${dots}
+  ${monthLabels}
+
+  <text x="${M + PAD_X}" y="${(A_BASE + 37).toFixed(1)}" font-family="${SANS}" font-size="11" font-style="italic" fill="${cap}">weekly contributions &#183; ${sum} in total this year</text>
+</svg>
+`;
+}
+
 // ---- main -----------------------------------------------------------------
 async function main() {
   const weeks = await fetchCalendar();
   const out = {
     "bunny.svg": render(weeks, "light"),
     "bunny-dark.svg": render(weeks, "dark"),
+    "activity.svg": renderActivity(weeks, "light"),
+    "activity-dark.svg": renderActivity(weeks, "dark"),
   };
   fs.mkdirSync(OUT_DIR, { recursive: true });
   for (const [name, svg] of Object.entries(out)) {
