@@ -20,7 +20,7 @@
 
 Hai! Namaku <b>Arsya Fitria Yahdini</b> 🤍<br/>
 Aku seorang <b>mahasiswa</b> yang suka ngoding & belajar hal baru ✨<br/>
-Fokus di <b>Java</b> 🍵 dan <b>Web Development</b> 🌐<br/>
+Fokus di <b>PHP</b> 🐘, <b>Python</b> 🐍, dan <b>Web Development</b> 🌐<br/>
 Penyuka warna <b>pink</b>, pita 🎀, dan kelinci putih 🐰
 
 </div>
@@ -64,7 +64,8 @@ Penyuka warna <b>pink</b>, pita 🎀, dan kelinci putih 🐰
 
 <div align="center">
 
-<img src="https://img.shields.io/badge/Java-ff9ec7?style=for-the-badge&logo=openjdk&logoColor=white&labelColor=ffb8d6" alt="Java" />
+<img src="https://img.shields.io/badge/PHP-ff9ec7?style=for-the-badge&logo=php&logoColor=white&labelColor=ffb8d6" alt="PHP" />
+<img src="https://img.shields.io/badge/Python-ff9ec7?style=for-the-badge&logo=python&logoColor=white&labelColor=ffb8d6" alt="Python" />
 <img src="https://img.shields.io/badge/HTML5-ff9ec7?style=for-the-badge&logo=html5&logoColor=white&labelColor=ffb8d6" alt="HTML5" />
 <img src="https://img.shields.io/badge/CSS3-ff9ec7?style=for-the-badge&logo=css3&logoColor=white&labelColor=ffb8d6" alt="CSS3" />
 <img src="https://img.shields.io/badge/JavaScript-ff9ec7?style=for-the-badge&logo=javascript&logoColor=white&labelColor=ffb8d6" alt="JavaScript" />
