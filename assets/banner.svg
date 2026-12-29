@@ -1,40 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 250" width="1000" height="250" role="img" aria-label="Arsya Fitria Yahdini">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 230" width="1000" height="230" role="img" aria-label="Arsya Fitria Yahdini">
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fffafd"/>
-      <stop offset="0.55" stop-color="#ffeaf4"/>
-      <stop offset="1" stop-color="#ffdcec"/>
-    </linearGradient>
-    <linearGradient id="ribbonGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffc2dd"/>
-      <stop offset="1" stop-color="#ff8fbf"/>
+      <stop offset="0" stop-color="#fffdfe"/>
+      <stop offset="0.55" stop-color="#fdf4f8"/>
+      <stop offset="1" stop-color="#fbe9f1"/>
     </linearGradient>
     <linearGradient id="nameGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#e0479a"/>
-      <stop offset="0.5" stop-color="#d6337f"/>
-      <stop offset="1" stop-color="#e0479a"/>
+      <stop offset="0" stop-color="#a15a7a"/>
+      <stop offset="0.5" stop-color="#c5809c"/>
+      <stop offset="1" stop-color="#a15a7a"/>
     </linearGradient>
-    <filter id="softShadow" x="-25%" y="-40%" width="150%" height="200%">
-      <feDropShadow dx="0" dy="11" stdDeviation="13" flood-color="#ff8fbf" flood-opacity="0.35"/>
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#ff8fbf" flood-opacity="0.28"/>
+    <linearGradient id="ribbonGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6d5e2"/>
+      <stop offset="1" stop-color="#d98ba6"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-30%" width="120%" height="190%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#d98ba6" flood-opacity="0.18"/>
     </filter>
     <g id="bow">
-      <path d="M -2 -2 C -22 -16 -40 -6 -34 8 C -29 20 -8 16 -2 2 Z" fill="url(#ribbonGrad)" stroke="#ff7fb4" stroke-width="1.2"/>
-      <path d="M 2 -2 C 22 -16 40 -6 34 8 C 29 20 8 16 2 2 Z" fill="url(#ribbonGrad)" stroke="#ff7fb4" stroke-width="1.2"/>
-      <path d="M -3 6 C -14 16 -19 27 -13 35 C -7 30 -1 21 0 12 Z" fill="url(#ribbonGrad)" stroke="#ff7fb4" stroke-width="1.2"/>
-      <path d="M 3 6 C 14 16 19 27 13 35 C 7 30 1 21 0 12 Z" fill="url(#ribbonGrad)" stroke="#ff7fb4" stroke-width="1.2"/>
-      <circle cx="0" cy="3" r="5.5" fill="#ff74ad" stroke="#ff9ec7" stroke-width="1"/>
+      <path d="M -2 -1 C -16 -11 -30 -5 -25 6 C -21 14 -6 10 -2 2 Z" fill="url(#ribbonGrad)"/>
+      <path d="M 2 -1 C 16 -11 30 -5 25 6 C 21 14 6 10 2 2 Z" fill="url(#ribbonGrad)"/>
+      <path d="M -2 4 C -9 10 -11 18 -8 24 C -4 21 -1 14 0 8 Z" fill="url(#ribbonGrad)" opacity="0.9"/>
+      <path d="M 2 4 C 9 10 11 18 8 24 C 4 21 1 14 0 8 Z" fill="url(#ribbonGrad)" opacity="0.9"/>
+      <circle cx="0" cy="2" r="4.2" fill="#b97693"/>
     </g>
   </defs>
 
-  <rect x="24" y="26" width="952" height="198" rx="30" fill="#ffffff" filter="url(#softShadow)"/>
-  <rect x="34" y="36" width="932" height="178" rx="22" fill="url(#bgGrad)"/>
-  <rect x="34" y="36" width="932" height="178" rx="22" fill="none" stroke="#ffd3e6" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/>
+  <rect x="24" y="20" width="952" height="190" rx="28" fill="#ffffff" filter="url(#softShadow)"/>
+  <rect x="24" y="20" width="952" height="190" rx="28" fill="url(#bgGrad)" stroke="#f3d3e0" stroke-width="1.4"/>
 
-  <use xlink:href="#bow" href="#bow" transform="translate(76,64) scale(1.05)"/>
-  <use xlink:href="#bow" href="#bow" transform="translate(924,64) scale(1.05)"/>
+  <use xlink:href="#bow" href="#bow" transform="translate(500,66) scale(0.62)"/>
 
-  <text x="500" y="96" text-anchor="middle" font-family="'Segoe Script','Brush Script MT','Bradley Hand',cursive" font-size="25" fill="#e79dc0" letter-spacing="5">&#9825; welcome to my world &#9825;</text>
+  <text x="500" y="143" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="62" fill="url(#nameGrad)">Arsya Fitria Yahdini</text>
 
-  <text x="500" y="153" text-anchor="middle" font-family="'Segoe Script','Brush Script MT','Bradley Hand',cursive" font-size="60" font-weight="700" fill="url(#nameGrad)">Arsya Fitria Yahdini</text>
+  <g transform="translate(500,176)">
+    <line x1="-120" y1="0" x2="-16" y2="0" stroke="#d9a3b8" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
+    <line x1="16" y1="0" x2="120" y2="0" stroke="#d9a3b8" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
+    <path d="M0 5 C0 1.8 -5 0.4 -5 -3.2 C-5 -6 0 -6.2 0 -3.4 C0 -6.2 5 -6 5 -3.2 C5 0.4 0 1.8 0 5 Z" fill="#c5809c"/>
+  </g>
 </svg>

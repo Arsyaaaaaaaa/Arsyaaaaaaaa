@@ -34,53 +34,53 @@ const Y0 = M + PAD_TOP; // grid origin y
 const HOP_DT = 0.085; // seconds per hop
 
 const SANS = "'Segoe UI','Helvetica Neue',Arial,sans-serif";
-const SCRIPT = "'Segoe Script','Brush Script MT','Bradley Hand',cursive";
+const SERIF = "Georgia,'Times New Roman',serif";
 
-// ---- coquette palettes ----------------------------------------------------
+// ---- soft rose palettes ---------------------------------------------------
 const THEMES = {
   light: {
     card: "#ffffff",
-    cardStroke: "#ffd9ea",
-    innerFrom: "#fffbfd",
-    innerTo: "#ffeaf4",
-    lace: "#ffd3e6",
-    levels: ["#ffe3ef", "#ffc6de", "#ff9ec7", "#ff74ad", "#ff4d97"],
-    title: "#d6337f",
-    footer: "#c98aab",
-    heart: "#ff7ab0",
+    cardStroke: "#f1d7e2",
+    innerFrom: "#fffdfe",
+    innerTo: "#fdf2f7",
+    lace: "#f6dbe7",
+    levels: ["#fbe9f1", "#f4d2e0", "#e9b3c9", "#d98ba6", "#c5809c"],
+    title: "#a15a7a",
+    footer: "#b596a5",
+    heart: "#d98ba6",
     bunny: "#ffffff",
-    bunnyStroke: "#e79dc0",
-    bunnyInner: "#ffc2dd",
-    bunnyEye: "#7a5566",
-    bunnyNose: "#ff8fbf",
-    ground: "#ff8fbf",
-    groundOp: "0.16",
-    ribbon: ["#ffc2dd", "#ff8fbf"],
-    shadowColor: "#ff8fbf",
-    shadowOp1: "0.32",
-    shadowOp2: "0.24",
+    bunnyStroke: "#d9a3b8",
+    bunnyInner: "#f3cbdc",
+    bunnyEye: "#6d4c5d",
+    bunnyNose: "#d98ba6",
+    ground: "#d98ba6",
+    groundOp: "0.12",
+    ribbon: ["#f6d5e2", "#d98ba6"],
+    shadowColor: "#d98ba6",
+    shadowOp1: "0.18",
+    shadowOp2: "0.12",
   },
   dark: {
-    card: "#241a22",
-    cardStroke: "#4a2f42",
-    innerFrom: "#1e151c",
-    innerTo: "#2b1b26",
-    lace: "#4a2f42",
-    levels: ["#3a2734", "#6d3a58", "#a84f81", "#e06aa8", "#ff8fc6"],
-    title: "#ffb6d9",
-    footer: "#c79bb4",
-    heart: "#ff9ec9",
-    bunny: "#f9f1f5",
-    bunnyStroke: "#c98ab0",
-    bunnyInner: "#ffbcd9",
+    card: "#221a1f",
+    cardStroke: "#3d2c36",
+    innerFrom: "#1c151a",
+    innerTo: "#281d24",
+    lace: "#3d2c36",
+    levels: ["#2e232a", "#4a3340", "#70485d", "#a56682", "#d197b0"],
+    title: "#e8c2d3",
+    footer: "#b39aa6",
+    heart: "#d9a3b8",
+    bunny: "#fbf7f9",
+    bunnyStroke: "#c59ab0",
+    bunnyInner: "#e8bfd0",
     bunnyEye: "#3a2a33",
-    bunnyNose: "#ff9ec9",
+    bunnyNose: "#d9a3b8",
     ground: "#000000",
-    groundOp: "0.4",
-    ribbon: ["#e083b6", "#c25f93"],
+    groundOp: "0.35",
+    ribbon: ["#c5809c", "#a56682"],
     shadowColor: "#000000",
-    shadowOp1: "0.6",
-    shadowOp2: "0.45",
+    shadowOp1: "0.5",
+    shadowOp2: "0.35",
   },
 };
 
@@ -203,9 +203,9 @@ function bunnyArt(t) {
       <ellipse cx="10.5" cy="-35" rx="3.1" ry="9.6" transform="rotate(10 10.5 -35)" fill="${t.bunny}" stroke="${t.bunnyStroke}" stroke-width="1.2"/>
       <ellipse cx="10.5" cy="-35" rx="1.3" ry="6" transform="rotate(10 10.5 -35)" fill="${t.bunnyInner}"/>
       <g transform="translate(2,-45) scale(0.4)">
-        <path d="M -2 -2 C -22 -16 -40 -6 -34 8 C -29 20 -8 16 -2 2 Z" fill="url(#bunnyRibbon)" stroke="#ff7fb4" stroke-width="2.4"/>
-        <path d="M 2 -2 C 22 -16 40 -6 34 8 C 29 20 8 16 2 2 Z" fill="url(#bunnyRibbon)" stroke="#ff7fb4" stroke-width="2.4"/>
-        <circle cx="0" cy="3" r="5.5" fill="#ff74ad"/>
+        <path d="M -2 -2 C -22 -16 -40 -6 -34 8 C -29 20 -8 16 -2 2 Z" fill="url(#bunnyRibbon)" stroke="${t.ribbon[1]}" stroke-width="2.4"/>
+        <path d="M 2 -2 C 22 -16 40 -6 34 8 C 29 20 8 16 2 2 Z" fill="url(#bunnyRibbon)" stroke="${t.ribbon[1]}" stroke-width="2.4"/>
+        <circle cx="0" cy="3" r="5.5" fill="${t.heart}"/>
       </g>
     </g>
     <circle cx="9.5" cy="-21.5" r="1.5" fill="${t.bunnyEye}"/>
@@ -284,15 +284,12 @@ function render(weeks, themeName) {
     </g>
   </defs>
 
-  <rect x="${M}" y="${M}" width="${SVG_W - M * 2}" height="${SVG_H - M * 2}" rx="26" fill="${t.card}" stroke="${t.cardStroke}" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <rect x="${M}" y="${M}" width="${SVG_W - M * 2}" height="${SVG_H - M * 2}" rx="26" fill="${t.card}" stroke="${t.cardStroke}" stroke-width="1.2" filter="url(#cardShadow)"/>
   <g clip-path="url(#cardClip)">
     <rect x="${M}" y="${M}" width="${SVG_W - M * 2}" height="${SVG_H - M * 2}" fill="url(#inner)"/>
   </g>
-  <rect x="${M + 9}" y="${M + 9}" width="${SVG_W - M * 2 - 18}" height="${SVG_H - M * 2 - 18}" rx="19" fill="none" stroke="${t.lace}" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/>
 
-  <use xlink:href="#bow" href="#bow" transform="translate(${M + 62},${titleY - 6}) scale(0.55)"/>
-  <use xlink:href="#bow" href="#bow" transform="translate(${SVG_W - M - 62},${titleY - 6}) scale(0.55)"/>
-  <text x="${SVG_W / 2}" y="${titleY + 2}" text-anchor="middle" font-family="${SCRIPT}" font-size="27" fill="${t.title}">my contribution garden</text>
+  <text x="${SVG_W / 2}" y="${titleY + 2}" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-size="25" fill="${t.title}">my contribution garden</text>
 
   <g>${cells}</g>
   <g>${hearts}</g>
@@ -346,8 +343,8 @@ function renderActivity(weeks, themeName) {
   const totals = weeklyTotals(weeks);
   const n = totals.length || 1;
   const ymax = Math.max(1, ...totals);
-  const grid = dark ? "#3a2734" : "#ffe3ef";
-  const line = dark ? "#ff8fc6" : "#ff4d97";
+  const grid = dark ? "#3d2c36" : "#f6dbe7";
+  const line = dark ? "#d9a3b8" : "#c5809c";
   const cap = t.footer;
 
   const pts = totals.map((v, i) => {
@@ -415,15 +412,12 @@ function renderActivity(weeks, themeName) {
     </g>
   </defs>
 
-  <rect x="${M}" y="${M}" width="${SVG_W - M * 2}" height="${A_SVG_H - M * 2}" rx="26" fill="${t.card}" stroke="${t.cardStroke}" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <rect x="${M}" y="${M}" width="${SVG_W - M * 2}" height="${A_SVG_H - M * 2}" rx="26" fill="${t.card}" stroke="${t.cardStroke}" stroke-width="1.2" filter="url(#cardShadow)"/>
   <g clip-path="url(#cardClip)">
     <rect x="${M}" y="${M}" width="${SVG_W - M * 2}" height="${A_SVG_H - M * 2}" fill="url(#inner)"/>
   </g>
-  <rect x="${M + 9}" y="${M + 9}" width="${SVG_W - M * 2 - 18}" height="${A_SVG_H - M * 2 - 18}" rx="19" fill="none" stroke="${t.lace}" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/>
 
-  <use xlink:href="#bow" href="#bow" transform="translate(${M + 62},${titleY - 6}) scale(0.55)"/>
-  <use xlink:href="#bow" href="#bow" transform="translate(${SVG_W - M - 62},${titleY - 6}) scale(0.55)"/>
-  <text x="${SVG_W / 2}" y="${titleY + 2}" text-anchor="middle" font-family="${SCRIPT}" font-size="27" fill="${t.title}">my contribution activity</text>
+  <text x="${SVG_W / 2}" y="${titleY + 2}" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-size="25" fill="${t.title}">my contribution activity</text>
 
   ${gridlines}
   <path d="${areaPath}" fill="url(#area)"/>
