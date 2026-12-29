@@ -27,6 +27,18 @@ Penyuka warna <b>pink</b>, pita 🎀, dan kelinci putih 🐰
 
 <div align="center"><img src="./assets/divider.svg" width="70%" /></div>
 
+<h3 align="center">🎓 education</h3>
+
+<div align="center">
+
+<b>Universitas Lampung</b> 🎓<br/>
+Jurusan <b>Ilmu Komputer</b> · Prodi <b>Sistem Informasi</b><br/>
+Semester <b>6</b>
+
+</div>
+
+<div align="center"><img src="./assets/divider.svg" width="70%" /></div>
+
 <h3 align="center">💼 my projects</h3>
 
 <div align="center">
