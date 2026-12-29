@@ -37,6 +37,4 @@
   <text x="500" y="96" text-anchor="middle" font-family="'Segoe Script','Brush Script MT','Bradley Hand',cursive" font-size="25" fill="#e79dc0" letter-spacing="5">&#9825; welcome to my world &#9825;</text>
 
   <text x="500" y="153" text-anchor="middle" font-family="'Segoe Script','Brush Script MT','Bradley Hand',cursive" font-size="60" font-weight="700" fill="url(#nameGrad)">Arsya Fitria Yahdini</text>
-
-  <text x="500" y="194" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#b5698f" letter-spacing="5">MAHASISWA &#12539; PHP, PYTHON &amp; WEB DEVELOPMENT</text>
 </svg>
