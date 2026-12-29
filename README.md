@@ -43,32 +43,61 @@ Semester <b>6</b>
 
 <div align="center">
 
-<!-- Ganti nama, deskripsi, badge teknologi, dan link proyek di bawah ini -->
+<!-- Proyek diambil dari repo GitHub Arsyaaaaaaaa -->
 <table>
   <tr>
     <td align="center" width="33%">
-      <h4>🌸 Nama Proyek 1</h4>
-      <p>Tulis deskripsi singkat proyekmu di sini (1–2 kalimat).</p>
+      <h4>🌸 SIPEDO</h4>
+      <p>Sistem informasi pengelolaan donasi berbasis web dengan PHP MVC &amp; MySQL, dikemas dan dijalankan menggunakan Docker.</p>
       <img src="https://img.shields.io/badge/PHP-ff9ec7?style=flat-square&logo=php&logoColor=white&labelColor=ffb8d6" alt="PHP" />
       <img src="https://img.shields.io/badge/MySQL-ff9ec7?style=flat-square&logo=mysql&logoColor=white&labelColor=ffb8d6" alt="MySQL" />
+      <img src="https://img.shields.io/badge/Docker-ff9ec7?style=flat-square&logo=docker&logoColor=white&labelColor=ffb8d6" alt="Docker" />
       <br/><br/>
-      <a href="https://github.com/Arsyaaaaaaaa"><img src="https://img.shields.io/badge/Repo-ff74ad?style=for-the-badge&logo=github&logoColor=white&labelColor=ffd6e8" alt="Repository" /></a>
+      <a href="https://github.com/Arsyaaaaaaaa/PROJEK-CLOUD-COMPUTING_SIPEDO"><img src="https://img.shields.io/badge/Repo-ff74ad?style=for-the-badge&logo=github&logoColor=white&labelColor=ffd6e8" alt="Repository SIPEDO" /></a>
     </td>
     <td align="center" width="33%">
-      <h4>🌷 Nama Proyek 2</h4>
-      <p>Tulis deskripsi singkat proyekmu di sini (1–2 kalimat).</p>
+      <h4>🌷 Second Luxe</h4>
+      <p>Marketplace tas, sepatu &amp; pakaian branded preloved terverifikasi — katalog, keranjang, checkout, tawar harga, dan panel admin.</p>
       <img src="https://img.shields.io/badge/Python-ff9ec7?style=flat-square&logo=python&logoColor=white&labelColor=ffb8d6" alt="Python" />
-      <img src="https://img.shields.io/badge/MySQL-ff9ec7?style=flat-square&logo=mysql&logoColor=white&labelColor=ffb8d6" alt="MySQL" />
+      <img src="https://img.shields.io/badge/Flask-ff9ec7?style=flat-square&logo=flask&logoColor=white&labelColor=ffb8d6" alt="Flask" />
+      <img src="https://img.shields.io/badge/SQLite-ff9ec7?style=flat-square&logo=sqlite&logoColor=white&labelColor=ffb8d6" alt="SQLite" />
       <br/><br/>
-      <a href="https://github.com/Arsyaaaaaaaa"><img src="https://img.shields.io/badge/Repo-ff74ad?style=for-the-badge&logo=github&logoColor=white&labelColor=ffd6e8" alt="Repository" /></a>
+      <a href="https://github.com/Arsyaaaaaaaa/second-luxe"><img src="https://img.shields.io/badge/Repo-ff74ad?style=for-the-badge&logo=github&logoColor=white&labelColor=ffd6e8" alt="Repository Second Luxe" /></a>
     </td>
     <td align="center" width="33%">
-      <h4>🎀 Nama Proyek 3</h4>
-      <p>Tulis deskripsi singkat proyekmu di sini (1–2 kalimat).</p>
+      <h4>🎀 PAPIKOS</h4>
+      <p>Aplikasi pencarian dan pengelolaan kos berbasis PHP &amp; MySQL, lengkap dengan dashboard admin, pemilik kos, dan pencari kos.</p>
       <img src="https://img.shields.io/badge/PHP-ff9ec7?style=flat-square&logo=php&logoColor=white&labelColor=ffb8d6" alt="PHP" />
-      <img src="https://img.shields.io/badge/JavaScript-ff9ec7?style=flat-square&logo=javascript&logoColor=white&labelColor=ffb8d6" alt="JavaScript" />
+      <img src="https://img.shields.io/badge/MySQL-ff9ec7?style=flat-square&logo=mysql&logoColor=white&labelColor=ffb8d6" alt="MySQL" />
       <br/><br/>
-      <a href="https://github.com/Arsyaaaaaaaa"><img src="https://img.shields.io/badge/Repo-ff74ad?style=for-the-badge&logo=github&logoColor=white&labelColor=ffd6e8" alt="Repository" /></a>
+      <a href="https://github.com/Arsyaaaaaaaa/Papikos"><img src="https://img.shields.io/badge/Repo-ff74ad?style=for-the-badge&logo=github&logoColor=white&labelColor=ffd6e8" alt="Repository PAPIKOS" /></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <h4>🔐 DGSign — Digital Signature</h4>
+      <p>Aplikasi web tanda tangan digital dokumen PDF dengan Flask, sertifikat RSA, verifikasi SSL/TLS, OTP (TOTP), dan QR code.</p>
+      <img src="https://img.shields.io/badge/Python-ff9ec7?style=flat-square&logo=python&logoColor=white&labelColor=ffb8d6" alt="Python" />
+      <img src="https://img.shields.io/badge/Flask-ff9ec7?style=flat-square&logo=flask&logoColor=white&labelColor=ffb8d6" alt="Flask" />
+      <img src="https://img.shields.io/badge/SQLite-ff9ec7?style=flat-square&logo=sqlite&logoColor=white&labelColor=ffb8d6" alt="SQLite" />
+      <br/><br/>
+      <a href="https://github.com/Arsyaaaaaaaa/Digital_signature_kemjar"><img src="https://img.shields.io/badge/Repo-ff74ad?style=for-the-badge&logo=github&logoColor=white&labelColor=ffd6e8" alt="Repository DGSign" /></a>
+    </td>
+    <td align="center" width="33%">
+      <h4>💌 Portfolio Arsya</h4>
+      <p>Website portofolio pribadi multi-halaman (home, about, works, skills, contact) yang dibangun dengan HTML &amp; CSS.</p>
+      <img src="https://img.shields.io/badge/HTML5-ff9ec7?style=flat-square&logo=html5&logoColor=white&labelColor=ffb8d6" alt="HTML5" />
+      <img src="https://img.shields.io/badge/CSS3-ff9ec7?style=flat-square&logo=css3&logoColor=white&labelColor=ffb8d6" alt="CSS3" />
+      <br/><br/>
+      <a href="https://github.com/Arsyaaaaaaaa/UTP_PEMWEB_ARSYA-FITRIA"><img src="https://img.shields.io/badge/Repo-ff74ad?style=for-the-badge&logo=github&logoColor=white&labelColor=ffd6e8" alt="Repository Portfolio Arsya" /></a>
+    </td>
+    <td align="center" width="33%">
+      <h4>🔑 Tugas Login — CRUD Pengguna</h4>
+      <p>Aplikasi login dan manajemen pengguna berbasis PHP &amp; MySQL: registrasi, session, edit, dan hapus data oleh admin.</p>
+      <img src="https://img.shields.io/badge/PHP-ff9ec7?style=flat-square&logo=php&logoColor=white&labelColor=ffb8d6" alt="PHP" />
+      <img src="https://img.shields.io/badge/MySQL-ff9ec7?style=flat-square&logo=mysql&logoColor=white&labelColor=ffb8d6" alt="MySQL" />
+      <br/><br/>
+      <a href="https://github.com/Arsyaaaaaaaa/TugasLogin_Arsya-Fitria-Yahdini_2417052007"><img src="https://img.shields.io/badge/Repo-ff74ad?style=for-the-badge&logo=github&logoColor=white&labelColor=ffd6e8" alt="Repository Tugas Login" /></a>
     </td>
   </tr>
 </table>
